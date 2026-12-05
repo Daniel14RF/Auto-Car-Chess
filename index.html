@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{background:linear-gradient(90deg,rgba(4,30,80,.94) 0%,rgba(4,30,80,.7) 42%,rgba(4,30,80,.1) 100%),url(fondo.jpg) center 60%/cover no-repeat,var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);position:relative;overflow:hidden}
+header{background:linear-gradient(90deg,rgba(4,30,80,.94) 0%,rgba(4,30,80,.7) 42%,rgba(4,30,80,.1) 100%),var(--foto,none) center 60%/cover no-repeat,var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);position:relative;overflow:hidden}
 @media(max-width:760px){}
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;position:relative;padding-bottom:18px;min-height:clamp(150px,22vw,240px)}
 h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:800 clamp(30px,5vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
@@ -123,6 +123,9 @@ textarea{min-height:64px;resize:vertical}
 
 <main class="wrap" id="app"><p class="muted" style="padding:30px 0">Cargando…</p></main>
 
+<script>
+['fondo.jpg','fondo.jpeg','fondo.png','fondo.webp','fondo.jpg.jpg','fondo.JPG','Fondo.jpg','fondo.avif'].reduceRight((next,n)=>()=>{const i=new Image();i.onload=()=>document.documentElement.style.setProperty('--foto','url("'+n+'")');i.onerror=next;i.src=n},()=>{})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
