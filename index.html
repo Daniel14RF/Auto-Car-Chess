@@ -22,7 +22,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-se
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);position:relative;overflow:hidden}
 header svg.bub{position:absolute;right:0;top:0;height:100%;width:50%;opacity:.5;pointer-events:none}
-.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;position:relative;padding-bottom:18px}
+header svg.car{position:absolute;right:22%;bottom:-2px;height:92%;max-height:150px;width:auto;pointer-events:none}
+@media(max-width:760px){header svg.car{right:12px;height:70px}}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;position:relative;padding-bottom:18px;min-height:150px}
 h1{font:800 clamp(30px,5vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
 .sub{color:#cfe0ff;margin:6px 0 0}
 nav{display:flex;gap:6px;position:relative}
@@ -112,6 +114,20 @@ textarea{min-height:64px;resize:vertical}
 <body>
 <header>
   <svg class="bub" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="#9cc4ff" stroke-width="2"><circle cx="330" cy="60" r="34"/><circle cx="380" cy="130" r="22"/><circle cx="270" cy="140" r="16"/><circle cx="220" cy="50" r="10"/><circle cx="300" cy="20" r="8"/><circle cx="360" cy="190" r="30"/></g><g fill="#fff" opacity=".35"><circle cx="318" cy="48" r="6"/><circle cx="374" cy="122" r="4"/></g></svg>
+  <svg class="car" viewBox="20 20 380 160" aria-hidden="true">
+    <ellipse cx="212" cy="176" rx="180" ry="6" fill="#000" opacity=".25"/>
+    <path d="M40,140 L60,112 Q70,100 92,98 L150,96 L190,64 Q200,56 220,56 L290,56 Q308,56 320,68 L348,98 Q374,102 382,120 L386,140 Q386,152 374,152 L52,152 Q40,152 40,140 Z" fill="#ffd23f"/>
+    <path d="M44,132 L384,132 L386,140 Q386,152 374,152 L52,152 Q40,152 40,140 Z" fill="#e0a800"/>
+    <path d="M160,98 L196,70 Q202,64 212,64 L250,64 L250,98 Z M260,64 L288,64 Q300,64 308,74 L332,98 L260,98 Z" fill="#9cc4ff"/>
+    <path d="M170,96 L200,72 L214,72 L184,96 Z" fill="#fff" opacity=".45"/>
+    <rect x="236" y="108" width="20" height="4" rx="2" fill="#063a8f" opacity=".5"/>
+    <path d="M44,118 L60,116" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="372" y="112" width="12" height="8" rx="3" fill="#ff5a4e"/>
+    <g fill="#0b1a2b"><circle cx="112" cy="150" r="25"/><circle cx="312" cy="150" r="25"/></g>
+    <g fill="#cfe0ff"><circle cx="112" cy="150" r="11"/><circle cx="312" cy="150" r="11"/></g>
+    <g fill="#fff"><circle cx="210" cy="52" r="10"/><circle cx="226" cy="46" r="13"/><circle cx="245" cy="51" r="9"/><circle cx="262" cy="49" r="11"/><circle cx="278" cy="53" r="7"/><circle cx="196" cy="57" r="6"/></g>
+    <g fill="none" stroke="#fff" stroke-width="2" opacity=".8"><circle cx="300" cy="34" r="6"/><circle cx="318" cy="22" r="4"/><circle cx="180" cy="36" r="5"/></g>
+  </svg>
   <div class="wrap">
     <div class="hrow">
       <div><h1 id="bizName">Auto Car Chess</h1><p class="sub" id="bizSub">Agenda tu lavado a domicilio en un minuto</p></div>
@@ -190,8 +206,7 @@ function render(){
 }
 function renderLogin(app){
   app.innerHTML=`<form id="loginF" style="max-width:380px;padding:36px 0;display:grid;gap:12px"><h2>Entrar al panel</h2>
-  <div><label for="lemail">Correo</label><input id="lemail" type="email" autocomplete="username" value="${esc(login.email)}" required></div>
-  <div><label for="lpass">Contraseña</label><input id="lpass" type="password" autocomplete="current-password" required></div>
+  <div><label for="lpass">Clave del panel</label><input id="lpass" type="password" autocomplete="current-password" required></div>
   <button class="btn" ${login.busy?'disabled':''}>${login.busy?'Entrando…':'Entrar'}</button>${login.err?`<p class="err">${esc(login.err)}</p>`:''}</form>`;
 }
 
@@ -314,8 +329,8 @@ function catForm(){
   <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 0"><button class="btn" id="saveCat">Guardar cambios</button><button class="btn sec" id="resetCat">Descartar</button><span class="muted" id="catMsg"></span></p>`;
 }
 async function setCita(id,patch){
-  const {error}=await sb.from('citas').update(patch).eq('id',id);
-  if(error)return alertMsg('No se pudo actualizar la cita.');
+  const {error}=await sb.rpc('admin_update_cita',{clave,cita_id:id,cambios:patch});
+  if(error)return alertMsg(/ocupado/.test(error.message||'')?'Ese horario ya lo tomó otra cita.':'No se pudo actualizar la cita.');
   const c=citas.find(x=>x.id===id);if(c)Object.assign(c,patch);render();
 }
 function alertMsg(t){const n=document.createElement('p');n.className='err';n.textContent=t;$('#app').prepend(n);setTimeout(()=>n.remove(),4000)}
@@ -357,7 +372,7 @@ async function saveCat(b){
   if(!draft.servicios.length){m.textContent='Deja al menos un tipo de lavado.';return}
   if(!(h.inicio>=0&&h.fin<=24&&h.fin>h.inicio&&h.duracion>=15)){m.textContent='Revisa el horario.';return}
   b.disabled=true;m.textContent='Guardando…';
-  const {error}=await sb.from('config').update({data:draft}).eq('id',1);
+  const {error}=await sb.rpc('admin_guardar_config',{clave,nuevo:draft});
   if(error){b.disabled=false;m.textContent='No se pudo guardar.';return}
   cfg=draft;draft=null;render();const mm=$('#catMsg');if(mm)mm.textContent='Guardado ✓';
 }
@@ -372,40 +387,36 @@ async function loadOcupados(){
   const {data,error}=await sb.rpc('slots_ocupados');
   if(!error){ocupados=new Set(data.map(r=>typeof r==='string'?r:r.slots_ocupados));if(!draft&&location.hash!=='#panel')render()}
 }
+let clave='';
+try{clave=localStorage.getItem('acc_clave')||''}catch(e){}
 async function loadCitas(){
   const desde=new Date();desde.setDate(desde.getDate()-60);
-  const {data,error}=await sb.from('citas').select('*').gte('fecha',ymd(desde)).order('fecha').order('hora');
-  if(error)return alertMsg('No se pudieron cargar las citas.');
+  const {data,error}=await sb.rpc('admin_citas',{clave,desde:ymd(desde)});
+  if(error){if(/clave_incorrecta/.test(error.message||'')){salir();return 'mala'}alertMsg('No se pudieron cargar las citas.');return 'error'}
   citas=data.map(c=>({...c,auto:[c.marca,c.modelo].filter(Boolean).join(' ')+(c.color?' · '+c.color:''),total:Number(c.total)}));
   loaded.citas=true;
   ocupados=new Set(citas.filter(c=>c.estado!=='cancelada').map(c=>c.slot));
   if(!draft)render();
+  return 'ok';
 }
-let rt=null;
-function watchCitas(){
-  if(rt)return;
-  rt=sb.channel('citas').on('postgres_changes',{event:'*',schema:'public',table:'citas'},()=>loadCitas()).subscribe();
-}
+function salir(){clave='';canEdit=false;citas=[];loaded.citas=false;try{localStorage.removeItem('acc_clave')}catch(e){}route()}
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='loginF')return;e.preventDefault();
-  login.email=$('#lemail').value.trim();login.busy=true;login.err='';render();
-  const {error}=await sb.auth.signInWithPassword({email:login.email,password:$('#lpass').value});
-  login.busy=false;if(error){login.err=(/invalid login credentials/i.test(error.message||'')?'Correo o contraseña incorrectos.':'No se pudo entrar.')+' (Detalle: '+(error.status||'')+' '+(error.code||'')+' '+(error.message||'')+')';render()}
+  clave=$('#lpass').value;login.busy=true;login.err='';render();
+  const r=await loadCitas();login.busy=false;
+  if(r==='ok'){canEdit=true;try{localStorage.setItem('acc_clave',clave)}catch(e){}route()}
+  else{login.err=r==='mala'?'Clave incorrecta.':'No se pudo conectar. Intenta de nuevo.';render()}
 });
-$('#logout').addEventListener('click',async e=>{e.preventDefault();await sb.auth.signOut();location.hash='';});
+$('#logout').addEventListener('click',e=>{e.preventDefault();salir();location.hash='';});
 
 /* ---------- Arranque ---------- */
 (async()=>{
   const C=window.APP_CONFIG||{};
   if(!window.supabase||!C.SUPABASE_URL||C.SUPABASE_ANON_KEY.includes('PEGA-AQUI')){render();return}
   sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
-  sb.auth.onAuthStateChange((_ev,s)=>{
-    const was=canEdit;session=s;canEdit=!!s;
-    if(canEdit&&!was){loaded.citas=false;watchCitas();}
-    if(!canEdit&&was){citas=[];loaded.citas=false;if(rt){sb.removeChannel(rt);rt=null}}
-    route();
-  });
-  await loadCfg();route();loadOcupados();
+  await loadCfg();
+  if(clave&&(await loadCitas())==='ok')canEdit=true;
+  route();loadOcupados();
   setInterval(()=>{if(document.hidden)return;canEdit&&location.hash==='#panel'?loadCitas():loadOcupados()},30000);
 })();
 }
