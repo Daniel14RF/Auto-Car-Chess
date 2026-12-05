@@ -390,7 +390,7 @@ document.addEventListener('submit',async e=>{
   if(e.target.id!=='loginF')return;e.preventDefault();
   login.email=$('#lemail').value.trim();login.busy=true;login.err='';render();
   const {error}=await sb.auth.signInWithPassword({email:login.email,password:$('#lpass').value});
-  login.busy=false;if(error){login.err='Correo o contraseña incorrectos.';render()}
+  login.busy=false;if(error){login.err=(/invalid login credentials/i.test(error.message||'')?'Correo o contraseña incorrectos.':'No se pudo entrar.')+' (Detalle: '+(error.status||'')+' '+(error.code||'')+' '+(error.message||'')+')';render()}
 });
 $('#logout').addEventListener('click',async e=>{e.preventDefault();await sb.auth.signOut();location.hash='';});
 
