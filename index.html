@@ -22,8 +22,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-se
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);position:relative;overflow:hidden}
 header svg.bub{position:absolute;right:0;top:0;height:100%;width:50%;opacity:.5;pointer-events:none}
-header svg.car{position:absolute;right:22%;bottom:-2px;height:92%;max-height:150px;width:auto;pointer-events:none}
-@media(max-width:760px){header svg.car{right:12px;height:70px}}
+header svg.car{position:absolute;right:18%;bottom:-2px;height:92%;max-height:150px;width:auto;pointer-events:none}
+@media(max-width:760px){header svg.car{right:8px;height:60px}}
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;position:relative;padding-bottom:18px;min-height:150px}
 h1{font:800 clamp(30px,5vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
 .sub{color:#cfe0ff;margin:6px 0 0}
@@ -114,19 +114,31 @@ textarea{min-height:64px;resize:vertical}
 <body>
 <header>
   <svg class="bub" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="#9cc4ff" stroke-width="2"><circle cx="330" cy="60" r="34"/><circle cx="380" cy="130" r="22"/><circle cx="270" cy="140" r="16"/><circle cx="220" cy="50" r="10"/><circle cx="300" cy="20" r="8"/><circle cx="360" cy="190" r="30"/></g><g fill="#fff" opacity=".35"><circle cx="318" cy="48" r="6"/><circle cx="374" cy="122" r="4"/></g></svg>
-  <svg class="car" viewBox="20 20 380 160" aria-hidden="true">
-    <ellipse cx="212" cy="176" rx="180" ry="6" fill="#000" opacity=".25"/>
-    <path d="M40,140 L60,112 Q70,100 92,98 L150,96 L190,64 Q200,56 220,56 L290,56 Q308,56 320,68 L348,98 Q374,102 382,120 L386,140 Q386,152 374,152 L52,152 Q40,152 40,140 Z" fill="#ffd23f"/>
-    <path d="M44,132 L384,132 L386,140 Q386,152 374,152 L52,152 Q40,152 40,140 Z" fill="#e0a800"/>
-    <path d="M160,98 L196,70 Q202,64 212,64 L250,64 L250,98 Z M260,64 L288,64 Q300,64 308,74 L332,98 L260,98 Z" fill="#9cc4ff"/>
-    <path d="M170,96 L200,72 L214,72 L184,96 Z" fill="#fff" opacity=".45"/>
-    <rect x="236" y="108" width="20" height="4" rx="2" fill="#063a8f" opacity=".5"/>
-    <path d="M44,118 L60,116" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <rect x="372" y="112" width="12" height="8" rx="3" fill="#ff5a4e"/>
-    <g fill="#0b1a2b"><circle cx="112" cy="150" r="25"/><circle cx="312" cy="150" r="25"/></g>
-    <g fill="#cfe0ff"><circle cx="112" cy="150" r="11"/><circle cx="312" cy="150" r="11"/></g>
-    <g fill="#fff"><circle cx="210" cy="52" r="10"/><circle cx="226" cy="46" r="13"/><circle cx="245" cy="51" r="9"/><circle cx="262" cy="49" r="11"/><circle cx="278" cy="53" r="7"/><circle cx="196" cy="57" r="6"/></g>
-    <g fill="none" stroke="#fff" stroke-width="2" opacity=".8"><circle cx="300" cy="34" r="6"/><circle cx="318" cy="22" r="4"/><circle cx="180" cy="36" r="5"/></g>
+  <svg class="car" viewBox="0 0 480 160" aria-hidden="true">
+    <defs>
+      <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6675"/><stop offset=".45" stop-color="#262d37"/><stop offset="1" stop-color="#0c1016"/></linearGradient>
+      <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd6ff"/><stop offset="1" stop-color="#3d5f8f"/></linearGradient>
+      <radialGradient id="rim"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".7" stop-color="#9aa6b5"/><stop offset="1" stop-color="#58626f"/></radialGradient>
+    </defs>
+    <ellipse cx="244" cy="152" rx="230" ry="7" fill="#000" opacity=".35"/>
+    <path d="M18,120 C18,106 28,99 50,95 L118,86 C150,63 192,49 252,47 C302,46 334,56 364,74 L424,84 C450,88 464,99 466,113 L468,126 C468,133 463,137 456,137 L30,137 C23,137 18,132 18,126 Z" fill="url(#cb)"/>
+    <path d="M118,86 C150,63 192,49 252,47 C302,46 334,56 364,74" fill="none" stroke="#9fb0c4" stroke-width="2" opacity=".7"/>
+    <path d="M150,85 C178,65 212,56 252,55 C286,54 312,61 338,77 L332,85 Z" fill="url(#cg)"/>
+    <path d="M256,55 L260,85" stroke="#0c1016" stroke-width="5"/>
+    <path d="M172,82 C192,68 210,62 230,60 L214,82 Z" fill="#fff" opacity=".28"/>
+    <path d="M56,106 C150,100 300,98 446,100" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/>
+    <path d="M436,90 L462,98 L460,104 L432,98 Z" fill="#e8f3ff"/>
+    <path d="M20,104 L40,101 L40,108 L20,110 Z" fill="#ff3b30"/>
+    <rect x="276" y="96" width="22" height="3" rx="1.5" fill="#9fb0c4" opacity=".8"/>
+    <g fill="#06090d"><circle cx="112" cy="130" r="31"/><circle cx="378" cy="130" r="31"/></g>
+    <g fill="#15191f"><circle cx="112" cy="130" r="26"/><circle cx="378" cy="130" r="26"/></g>
+    <g fill="url(#rim)"><circle cx="112" cy="130" r="18"/><circle cx="378" cy="130" r="18"/></g>
+    <g stroke="#3a434f" stroke-width="3" stroke-linecap="round">
+      <path d="M112,114 V146 M96,130 H128 M101,119 L123,141 M123,119 L101,141"/>
+      <path d="M378,114 V146 M362,130 H394 M367,119 L389,141 M389,119 L367,141"/>
+    </g>
+    <g fill="#c62828"><circle cx="112" cy="130" r="4"/><circle cx="378" cy="130" r="4"/></g>
+    <g fill="#fff"><path d="M300,30 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3z" opacity=".9"/><path d="M200,40 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z" opacity=".7"/></g>
   </svg>
   <div class="wrap">
     <div class="hrow">
